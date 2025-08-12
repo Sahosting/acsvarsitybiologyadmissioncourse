@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACS Varsity Admission Course</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #121828;
+            --bg-card: #1c2333;
+            --accent-color: #4fd1c5;
+            --primary-text: #e2e8f0;
+            --secondary-text: #a0aec0;
+            --border-color: #2d3748;
+            --youtube-red: #ff4d4d;
+            --download-green: #38a169;
+            --copy-blue: #3182ce;
+        }
+        body { 
+            margin: 0; 
+            font-family: 'Hind Siliguri', 'Roboto', sans-serif; 
+            background-color: var(--bg-dark); 
+            color: var(--primary-text); 
+            line-height: 1.6;
+        }
+        .container { 
+            width: 90%;
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 20px; 
+        }
+
+        /* --- হোম পেজ --- */
+        #home-view { display: block; }
+        header { padding: 1.5rem 0; border-bottom: 1px solid var(--border-color); }
+        .logo { font-size: 1.8rem; font-weight: 700; color: #fff; }
+        .logo span { color: var(--accent-color); }
+        main { padding: 3rem 0; }
+        .main-title { text-align: center; font-size: 2.5rem; color: #fff; margin-bottom: 3.5rem; }
+        .main-title span { color: var(--accent-color); }
+        .resource-grid { max-width: 400px; margin: 0 auto; }
+        .resource-card {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .resource-card:hover { transform: translateY(-10px); box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3); }
+        .resource-card h3 { font-size: 1.5rem; color: #fff; margin: 0 0 0.75rem 0; }
+        .card-description { color: var(--secondary-text); font-size: 1rem; margin-bottom: 1.5rem; }
+        .btn-playlist {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            font-size: 1.1rem;
+            color: #ffffff;
+            font-weight: 600;
+            border-radius: 8px;
+            background-color: var(--youtube-red);
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .btn-playlist:hover { background-color: #e62e2e; transform: scale(1.03); }
+        footer { text-align: center; padding: 2.5rem 0; border-top: 1px solid var(--border-color); color: var(--secondary-text); }
+
+        /* --- প্লেয়ার পেজ --- */
+        #player-view { display: none; }
+        .back-to-home-btn {
+            background: var(--bg-card);
+            color: #fff;
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            transition: background-color 0.3s;
+        }
+        .back-to-home-btn:hover { background-color: var(--border-color); }
+        .player-title { font-size: 2rem; text-align: center; margin: 0 0 1.5rem 0; }
+        .iframe-container {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #000;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        #youtube-player { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+
+        /* --- ভিডিও কন্ট্রোল এবং ডাউনলোড সেকশন --- */
+        .video-controls-container {
+            display: none; /* প্রাথমিকভাবে হাইড থাকবে */
+            max-width: 1280px;
+            margin: 1.5rem auto 0;
+            background-color: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+        .video-controls-container p { margin: 0 0 0.5rem 0; font-weight: 600; font-size: 1.1rem; }
+        .url-wrapper { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+        #current-video-url {
+            width: 100%;
+            background-color: #1a202c;
+            border: 1px solid var(--border-color);
+            color: var(--primary-text);
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+            font-family: 'Roboto', sans-serif;
+        }
+        #copy-url-btn {
+            padding: 0.5rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: bold;
+            background-color: var(--copy-blue);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        #copy-url-btn:hover { background-color: #2b6cb0; }
+        #download-video-btn {
+            width: 100%;
+            padding: 0.8rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background-color: var(--download-green);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        #download-video-btn:hover { background-color: #2f855a; }
+
+        /* --- Media Queries --- */
+        @media (max-width: 768px) {
+            .main-title, .player-title { font-size: 2rem; }
+        }
+        @media (max-width: 480px) {
+            .logo { font-size: 1.5rem; }
+            .main-title { font-size: 1.8rem; }
+            .player-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="home-view">
+        <header class="container">
+            <div class="logo">ACS<span>Varsity</span></div>
+        </header>
+        <main class="container">
+            <h1 class="main-title">ACS <span>Varsity Admission</span> Course</h1>
+            <section class="resource-grid">
+                <div class="resource-card">
+                    <h3>Biology Full Course</h3>
+                    <p class="card-description">ভার্সিটি ও গুচ্ছ ভর্তি পরীক্ষার জন্য বায়োলজি বিষয়ের সম্পূর্ণ প্রস্তুতি। প্লে-লিস্ট দেখতে নিচের বাটনে ক্লিক করুন।</p>
+                    <button id="show-player-btn" class="btn-playlist">▶️ প্লে-লিস্ট দেখুন</button>
+                </div>
+            </section>
+        </main>
+        <footer class="container">
+            <p>© ২০২৪ - ACS Varsity Admission Course</p>
+        </footer>
+    </div>
+
+    <div id="player-view" class="container">
+        <button class="back-to-home-btn">← হোম পেজে ফিরে যান</button>
+        <h2 class="player-title">ACS Varsity Admission - Biology</h2>
+        <div class="iframe-container">
+            <div id="youtube-player"></div>
+        </div>
+        <div id="video-controls" class="video-controls-container">
+            <p>বর্তমান ভিডিওর লিঙ্ক</p>
+            <div class="url-wrapper">
+                <input type="text" id="current-video-url" readonly>
+                <button id="copy-url-btn">কপি</button>
+            </div>
+            <button id="download-video-btn">📥 এই ভিডিও ডাউনলোড করুন</button>
+        </div>
+    </div>
+
+    <!-- YouTube IFrame Player API স্ক্রিপ্ট -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        const homeView = document.getElementById('home-view');
+        const playerView = document.getElementById('player-view');
+        const showPlayerButton = document.getElementById('show-player-btn');
+        const backButton = playerView.querySelector('.back-to-home-btn');
+        
+        // প্লেয়ার এবং কন্ট্রোল এলিমেন্ট
+        const videoControls = document.getElementById('video-controls');
+        const videoUrlInput = document.getElementById('current-video-url');
+        const copyUrlButton = document.getElementById('copy-url-btn');
+        const downloadVideoButton = document.getElementById('download-video-btn');
+
+        const playlistId = 'PLD25PwZVRVX89vCXUVgNEeRdQkqAs2juU';
+        let player;
+
+        // এই ফাংশনটি YouTube API লোড হওয়ার পরে স্বয়ংক্রিয়ভাবে কল হবে
+        function onYouTubeIframeAPIReady() {
+            showPlayerButton.addEventListener('click', () => {
+                homeView.style.display = 'none';
+                playerView.style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                // যদি প্লেয়ার তৈরি না হয়ে থাকে, তবে তৈরি করো
+                if (!player) {
+                    player = new YT.Player('youtube-player', {
+                        height: '100%',
+                        width: '100%',
+                        playerVars: {
+                            'listType': 'playlist',
+                            'list': playlistId,
+                            'autoplay': 1,
+                            'rel': 0
+                        },
+                        events: {
+                            'onStateChange': onPlayerStateChange
+                        }
+                    });
+                } else {
+                    player.playVideo(); // যদি আগে থেকেই থাকে, শুধু প্লে করো
+                }
+            });
+        }
+
+        // যখন প্লেয়ারের স্টেট (যেমন: প্লে, পজ) পরিবর্তন হবে
+        function onPlayerStateChange(event) {
+            if (event.data == YT.PlayerState.PLAYING) {
+                const videoData = player.getVideoData();
+                const videoId = videoData.video_id;
+                const currentVideoUrl = `https://www.youtube.com/watch?v=${videoId}`;
+                
+                videoUrlInput.value = currentVideoUrl;
+                videoControls.style.display = 'block'; // কন্ট্রোল বক্স দেখাও
+                copyUrlButton.innerText = 'কপি';
+            }
+        }
+
+        // "হোম পেজে ফিরে যান" বাটন
+        backButton.addEventListener('click', () => {
+            homeView.style.display = 'block';
+            playerView.style.display = 'none';
+            player.stopVideo(); // ভিডিও বন্ধ করো
+            videoControls.style.display = 'none'; // কন্ট্রোল বক্স হাইড করো
+        });
+
+        // "কপি" বাটন
+        copyUrlButton.addEventListener('click', () => {
+            navigator.clipboard.writeText(videoUrlInput.value).then(() => {
+                copyUrlButton.innerText = 'কপি হয়েছে!';
+            });
+        });
+
+        // "ডাউনলোড" বাটন
+        downloadVideoButton.addEventListener('click', () => {
+            const currentUrl = videoUrlInput.value;
+            if (currentUrl) {
+                // 'youtube.com' কে 'ssyoutube.com' দিয়ে পরিবর্তন করে ডাউনলোড লিঙ্ক তৈরি
+                const downloadLink = currentUrl.replace('youtube.com', 'ssyoutube.com');
+                window.open(downloadLink, '_blank');
+            }
+        });
+    </script>
+</body>
+</html>
